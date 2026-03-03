@@ -1,0 +1,28 @@
+import { AIRPORTS } from "../data/airports";
+
+const AirportSelector = ({ setDrop, setPickup }) => {
+  const handleAirportSelect = (airport) => {
+    setPickup(null); // user chooses manually next
+    setDrop({ lat: airport.lat, lon: airport.lon });
+    alert(`Select your pickup point on the map for ${airport.code}`);
+  };
+
+  return (
+    <div className="bg-white shadow rounded p-4">
+      <h3 className="font-bold mb-2">✈️ Quick Airport Routes</h3>
+      <div className="grid grid-cols-2 gap-2">
+        {AIRPORTS.map((a) => (
+          <button
+            key={a.code}
+            onClick={() => handleAirportSelect(a)}
+            className="border border-blue-500 text-blue-600 hover:bg-blue-600 hover:text-white px-3 py-2 rounded text-sm"
+          >
+            {a.code}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default AirportSelector;

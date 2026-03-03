@@ -1,0 +1,26 @@
+export const AIRPORTS = [
+  {
+    name: "Islamabad International Airport",
+    code: "ISB",
+    lat: 33.549,
+    lon: 72.825
+  },
+  {
+    name: "Lahore Allama Iqbal Airport",
+    code: "LHE",
+    lat: 31.5216,
+    lon: 74.4036
+  },
+  {
+    name: "Karachi Jinnah Airport",
+    code: "KHI",
+    lat: 24.9065,
+    lon: 67.1608
+  },
+  {
+    name: "Skardu Airport",
+    code: "KDU",
+    lat: 35.335,
+    lon: 75.536
+  }
+];

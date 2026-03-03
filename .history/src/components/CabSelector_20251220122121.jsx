@@ -1,0 +1,66 @@
+import { useState } from "react";
+
+const RATES = {
+  Standard: 50,
+  Premium: 80,
+  Shared: 30
+};
+
+const CabSelector = ({ pickup, drop, routeInfo, onBook }) => {
+  const [cabType, setCabType] = useState("Standard");
+
+  if (!pickup || !drop || !routeInfo) {
+    return (
+      <div className="p-4 border rounded bg-white shadow">
+        <p className="text-sm text-gray-500">
+          Select pickup & drop to see ride details
+        </p>
+      </div>
+    );
+  }
+
+  const fare = Math.round(routeInfo.distanceKm * RATES[cabType]);
+
+  const handleBook = () => {
+    onBook({
+      id: Date.now(),
+      pickup,
+      drop,
+      cabType,
+      distance: routeInfo.distanceKm,
+      fare
+    });
+  };
+
+  return (
+    <div className="p-4 border rounded bg-white shadow space-y-2">
+      <h2 className="font-bold">Select Cab</h2>
+
+      <div className="text-sm">
+        Distance: <b>{routeInfo.distanceKm} km</b><br />
+        ETA: <b>{routeInfo.durationMin} min</b>
+      </div>
+
+      <select
+        className="border p-2 rounded w-full"
+        value={cabType}
+        onChange={(e) => setCabType(e.target.value)}
+      >
+        <option>Standard</option>
+        <option>Premium</option>
+        <option>Shared</option>
+      </select>
+
+      <div className="font-semibold">Fare: Rs {fare}</div>
+
+      <button
+        onClick={handleBook}
+        className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+      >
+        Book Ride
+      </button>
+    </div>
+  );
+};
+
+export default CabSelector;
